@@ -25,8 +25,11 @@ services:
       - "5173:5173"
     volumes:
       - ./frontend:/workspace
+<<<<<<< HEAD
     environment:
       - VITE_BACKEND_URL=http://backend:8000
+=======
+>>>>>>> origin/main
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     depends_on:
       - backend

@@ -23,5 +23,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy source directories
 COPY . /workspace/backend
 
+<<<<<<< HEAD
 # Run the Flask backend
 CMD ["python", "backend/app.py"]
+=======
+EXPOSE 8000
+
+# Run FastAPI under standard uvicorn worker bindings
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+>>>>>>> origin/main

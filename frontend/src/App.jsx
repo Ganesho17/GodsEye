@@ -10,18 +10,32 @@ const playHighThreatSiren = (soundEnabled) => {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const osc = audioCtx.createOscillator();
     const gainNode = audioCtx.createGain();
+<<<<<<< HEAD
 
     osc.connect(gainNode);
     gainNode.connect(audioCtx.destination);
 
+=======
+    
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+>>>>>>> origin/main
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(750, audioCtx.currentTime);
     osc.frequency.linearRampToValueAtTime(1150, audioCtx.currentTime + 0.25);
     osc.frequency.linearRampToValueAtTime(750, audioCtx.currentTime + 0.5);
+<<<<<<< HEAD
 
     gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
     gainNode.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
 
+=======
+    
+    gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+    
+>>>>>>> origin/main
     osc.start();
     osc.stop(audioCtx.currentTime + 0.5);
   } catch (e) {
@@ -35,6 +49,7 @@ const playMediumThreatChime = (soundEnabled) => {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const osc = audioCtx.createOscillator();
     const gainNode = audioCtx.createGain();
+<<<<<<< HEAD
 
     osc.connect(gainNode);
     gainNode.connect(audioCtx.destination);
@@ -46,6 +61,19 @@ const playMediumThreatChime = (soundEnabled) => {
     gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
 
+=======
+    
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
+    
+    gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+    
+>>>>>>> origin/main
     osc.start();
     osc.stop(audioCtx.currentTime + 0.45);
   } catch (e) {
@@ -59,42 +87,71 @@ const getInstrumentIcon = (name) => {
     case 'LAPTOP':
       return (
         <svg className="inst-svg" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
           <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
           <line x1="2" y1="20" x2="22" y2="20" />
           <line x1="12" y1="17" x2="12" y2="20" />
+=======
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="2" y1="20" x2="22" y2="20"/>
+          <line x1="12" y1="17" x2="12" y2="20"/>
+>>>>>>> origin/main
         </svg>
       );
     case 'BOTTLE':
       return (
         <svg className="inst-svg" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
           <path d="M8.5 2h7M12 2v3M16.5 8.5v12a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5v-12A3.5 3.5 0 0 1 11 5h2a3.5 3.5 0 0 1 3.5 3.5Z" />
+=======
+          <path d="M8.5 2h7M12 2v3M16.5 8.5v12a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5v-12A3.5 3.5 0 0 1 11 5h2a3.5 3.5 0 0 1 3.5 3.5Z"/>
+>>>>>>> origin/main
         </svg>
       );
     case 'NOTEBOOK':
       return (
         <svg className="inst-svg" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
           <path d="M6 6h10M6 10h10M6 14h10" />
+=======
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10M6 10h10M6 14h10"/>
+>>>>>>> origin/main
         </svg>
       );
     case 'PEN':
       return (
         <svg className="inst-svg" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
           <path d="M12 20h9" />
           <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+=======
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+>>>>>>> origin/main
         </svg>
       );
     case 'KEYS':
       return (
         <svg className="inst-svg" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
           <circle cx="7.5" cy="15.5" r="5.5" />
           <path d="m21 2-9.6 9.6M15.5 7.5l3 3M17 6l3 3" />
+=======
+          <circle cx="7.5" cy="15.5" r="5.5"/>
+          <path d="m21 2-9.6 9.6M15.5 7.5l3 3M17 6l3 3"/>
+>>>>>>> origin/main
         </svg>
       );
     default:
       return (
         <svg className="inst-svg" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
           <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+=======
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+>>>>>>> origin/main
         </svg>
       );
   }
@@ -123,18 +180,27 @@ function App() {
       'PEN': 0,
       'KEYS': 0
     },
+<<<<<<< HEAD
     crowd_threshold: 7,
+=======
+    crowd_threshold: 5,
+>>>>>>> origin/main
     use_webcam: false,
     zone_coords: [[0.5, 0.38], [0.93, 0.38], [0.93, 0.88], [0.62, 0.88]],
     yolo_loaded: false
   });
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> origin/main
   const [alerts, setAlerts] = useState([]);
   const [logs, setLogs] = useState([]);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [streamActive, setStreamActive] = useState(true);
   const [modalLog, setModalLog] = useState(null); // For snapshot zoom modal
 
+<<<<<<< HEAD
   // Mobile camera features states
   const [cameras, setCameras] = useState([{ id: 'cam_0', name: 'Primary Webcam', type: 'webcam', is_active: true }]);
   const [selectedCameraId, setSelectedCameraId] = useState('cam_0');
@@ -144,13 +210,22 @@ function App() {
 
   const soundEnabledRef = useRef(soundEnabled);
 
+=======
+  const soundEnabledRef = useRef(soundEnabled);
+  
+>>>>>>> origin/main
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
 
   // Fetch initial statistics and configure interval polling
+<<<<<<< HEAD
   const fetchStats = (camId = selectedCameraId) => {
     fetch(`${API_BASE}/api/cameras/${camId}/stats`)
+=======
+  const fetchStats = () => {
+    fetch(`${API_BASE}/api/stats`)
+>>>>>>> origin/main
       .then(res => res.json())
       .then(data => {
         setStats(data);
@@ -165,6 +240,7 @@ function App() {
       .catch(err => console.error("Error fetching incident history:", err));
   };
 
+<<<<<<< HEAD
   const fetchCameras = () => {
     fetch(`${API_BASE}/api/cameras`)
       .then(res => res.json())
@@ -189,10 +265,23 @@ function App() {
 
     return () => clearInterval(interval);
   }, [selectedCameraId]);
+=======
+  useEffect(() => {
+    fetchStats();
+    fetchLogs();
+    
+    const interval = setInterval(() => {
+      fetchStats();
+    }, 1200); // 1.2s polling for HUD stats
+
+    return () => clearInterval(interval);
+  }, []);
+>>>>>>> origin/main
 
   // Establish SSE Real-Time Alert connection
   useEffect(() => {
     let eventSource;
+<<<<<<< HEAD
 
     const connectSSE = () => {
       console.log(`Surveillance Client: Initializing alarm stream connection for ${selectedCameraId}...`);
@@ -204,28 +293,56 @@ function App() {
 
           if (data.type === 'PING') return; // Silent ping
 
+=======
+    
+    const connectSSE = () => {
+      console.log("Surveillance Client: Initializing alarm stream connection...");
+      eventSource = new EventSource(`${API_BASE}/api/alerts/stream`);
+      
+      eventSource.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          
+          if (data.type === 'PING') return; // Silent ping
+          
+>>>>>>> origin/main
           if (data.type === 'SYSTEM') {
             console.log("Surveillance Alarm System:", data.message);
             return;
           }
+<<<<<<< HEAD
 
           // An active security breach occurred
           setAlerts(prev => [data, ...prev].slice(0, 30));
 
+=======
+          
+          // An active security breach occurred
+          setAlerts(prev => [data, ...prev].slice(0, 30));
+          
+>>>>>>> origin/main
           // Sound the alarms!
           if (data.threat_level === 'HIGH') {
             playHighThreatSiren(soundEnabledRef.current);
           } else if (data.threat_level === 'MEDIUM') {
             playMediumThreatChime(soundEnabledRef.current);
           }
+<<<<<<< HEAD
 
+=======
+          
+>>>>>>> origin/main
           // Proactively refresh the logs table if incident occurs
           fetchLogs();
         } catch (e) {
           console.error("SSE message parsing failure:", e);
         }
       };
+<<<<<<< HEAD
 
+=======
+      
+>>>>>>> origin/main
       eventSource.onerror = (err) => {
         console.error("SSE alarm link failed. Retrying in 5 seconds...", err);
         eventSource.close();
@@ -238,18 +355,31 @@ function App() {
     return () => {
       if (eventSource) eventSource.close();
     };
+<<<<<<< HEAD
   }, [selectedCameraId]);
 
   const toggleCameraMode = () => {
     const updatedWebcamState = !stats.use_webcam;
     fetch(`${API_BASE}/api/cameras/${selectedCameraId}`, {
       method: 'PUT',
+=======
+  }, []);
+
+  const toggleCameraMode = () => {
+    const updatedWebcamState = !stats.use_webcam;
+    fetch(`${API_BASE}/api/settings`, {
+      method: 'POST',
+>>>>>>> origin/main
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ use_webcam: updatedWebcamState })
     })
       .then(res => res.json())
       .then(data => {
+<<<<<<< HEAD
         fetchStats(selectedCameraId);
+=======
+        fetchStats();
+>>>>>>> origin/main
         // Give webcam 1s to load, restart stream frame
         setStreamActive(false);
         setTimeout(() => setStreamActive(true), 1000);
@@ -258,39 +388,67 @@ function App() {
   };
 
   const handleSliderChange = (newThreshold) => {
+<<<<<<< HEAD
     fetch(`${API_BASE}/api/cameras/${selectedCameraId}`, {
       method: 'PUT',
+=======
+    fetch(`${API_BASE}/api/settings`, {
+      method: 'POST',
+>>>>>>> origin/main
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ crowd_threshold: parseInt(newThreshold) })
     })
       .then(res => res.json())
+<<<<<<< HEAD
       .then(() => fetchStats(selectedCameraId))
+=======
+      .then(() => fetchStats())
+>>>>>>> origin/main
       .catch(err => console.error("Error saving threshold:", err));
   };
 
   const handleLoiteringThresholdChange = (newLimit) => {
+<<<<<<< HEAD
     fetch(`${API_BASE}/api/cameras/${selectedCameraId}`, {
       method: 'PUT',
+=======
+    fetch(`${API_BASE}/api/settings`, {
+      method: 'POST',
+>>>>>>> origin/main
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ loitering_threshold: parseFloat(newLimit) })
     })
       .then(res => res.json())
+<<<<<<< HEAD
       .then(() => fetchStats(selectedCameraId))
+=======
+      .then(() => fetchStats())
+>>>>>>> origin/main
       .catch(err => console.error("Error saving loitering threshold:", err));
   };
 
   const handlePeakHoursChange = (field, val) => {
+<<<<<<< HEAD
     fetch(`${API_BASE}/api/cameras/${selectedCameraId}`, {
       method: 'PUT',
+=======
+    fetch(`${API_BASE}/api/settings`, {
+      method: 'POST',
+>>>>>>> origin/main
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ [field]: parseInt(val) })
     })
       .then(res => res.json())
+<<<<<<< HEAD
       .then(() => fetchStats(selectedCameraId))
+=======
+      .then(() => fetchStats())
+>>>>>>> origin/main
       .catch(err => console.error(`Error saving ${field}:`, err));
   };
 
   const updateZonePolygon = (coords) => {
+<<<<<<< HEAD
     fetch(`${API_BASE}/api/cameras/${selectedCameraId}/zone`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -345,6 +503,18 @@ function App() {
     return () => clearInterval(modalInterval);
   }, [phoneModalOpen, phoneModalId]);
 
+=======
+    fetch(`${API_BASE}/api/settings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ zone_coords: coords })
+    })
+      .then(res => res.json())
+      .then(() => fetchStats())
+      .catch(err => console.error("Error updating boundary coordinates:", err));
+  };
+
+>>>>>>> origin/main
   const clearAllLogs = () => {
     if (confirm("Are you sure you want to permanently delete all logged incident history?")) {
       fetch(`${API_BASE}/api/logs`, { method: 'DELETE' })
@@ -362,9 +532,15 @@ function App() {
       <header className="header-hud glass-panel">
         <div className="brand-section">
           <svg className="logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
             <path d="M2 12a10 10 0 1 1 20 0 10 10 0 0 1-20 0Z" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
             <path d="M2 12h20" />
+=======
+            <path d="M2 12a10 10 0 1 1 20 0 10 10 0 0 1-20 0Z"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
+            <path d="M2 12h20"/>
+>>>>>>> origin/main
           </svg>
           <div>
             <h1 className="brand-title">GodsEye Suite</h1>
@@ -373,23 +549,39 @@ function App() {
             </p>
           </div>
         </div>
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> origin/main
         <div className="header-controls">
           <div className="system-status-pill">
             <span className="system-status-dot"></span>
             SYSTEM ONLINE
           </div>
+<<<<<<< HEAD
 
           <button className={`cyber-btn ${stats.use_webcam ? 'active-primary' : ''}`} onClick={toggleCameraMode}>
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+=======
+          
+          <button className={`cyber-btn ${stats.use_webcam ? 'active-primary' : ''}`} onClick={toggleCameraMode}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+>>>>>>> origin/main
             {stats.use_webcam ? 'Webcam active' : 'Synthetic Mode'}
           </button>
 
           <button className="cyber-btn" onClick={() => setSoundEnabled(!soundEnabled)}>
             {soundEnabled ? (
+<<<<<<< HEAD
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>
             ) : (
               <svg style={{ color: 'var(--color-high)' }} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg>
+=======
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            ) : (
+              <svg style={{ color: 'var(--color-high)' }} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+>>>>>>> origin/main
             )}
             Sound: {soundEnabled ? 'ON' : 'OFF'}
           </button>
@@ -399,6 +591,7 @@ function App() {
       {/* Primary Tab Navigation */}
       <div style={{ display: 'flex', gap: '8px' }}>
         <button className={`cyber-btn ${activeTab === 'dashboard' ? 'active-primary' : ''}`} onClick={() => setActiveTab('dashboard')}>
+<<<<<<< HEAD
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>
           Security Terminal
         </button>
@@ -408,6 +601,17 @@ function App() {
         </button>
         <button className={`cyber-btn ${activeTab === 'logs' ? 'active-primary' : ''}`} onClick={() => setActiveTab('logs')}>
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="9" y1="9" x2="15" y2="9" /><line x1="9" y1="13" x2="15" y2="13" /><line x1="9" y1="17" x2="15" y2="17" /></svg>
+=======
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Security Terminal
+        </button>
+        <button className={`cyber-btn ${activeTab === 'zone' ? 'active-primary' : ''}`} onClick={() => setActiveTab('zone')}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Restricted Zone
+        </button>
+        <button className={`cyber-btn ${activeTab === 'logs' ? 'active-primary' : ''}`} onClick={() => setActiveTab('logs')}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+>>>>>>> origin/main
           Incident Logs ({logs.length})
         </button>
       </div>
@@ -417,6 +621,7 @@ function App() {
         <div className="dashboard-grid">
           {/* Column 1: Live Feed Terminal */}
           <div className="glass-panel camera-terminal">
+<<<<<<< HEAD
             <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <h3 className="panel-title" style={{ margin: 0 }}>
@@ -465,6 +670,15 @@ function App() {
               </div>
               <div style={{ display: 'flex', gap: '8px', fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                 Node: {selectedCameraId.toUpperCase()}
+=======
+            <div className="panel-header">
+              <h3 className="panel-title">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                CCTV Feed // Stream
+              </h3>
+              <div style={{ display: 'flex', gap: '8px', fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                FPS: 25 // Resolution: 640x480
+>>>>>>> origin/main
               </div>
             </div>
             <div className="panel-content">
@@ -474,16 +688,27 @@ function App() {
                   REC
                 </div>
                 {streamActive ? (
+<<<<<<< HEAD
                   <img
                     key={selectedCameraId}
                     className="camera-feed-img"
                     src={`${API_BASE}/api/cameras/${selectedCameraId}/stream?t=${new Date().getTime()}`}
                     alt="Active Security Surveillance Feed"
+=======
+                  <img 
+                    className="camera-feed-img" 
+                    src={`${API_BASE}/api/video_feed?t=${new Date().getTime()}`} 
+                    alt="Active Security Surveillance Feed" 
+>>>>>>> origin/main
                     onError={() => setStreamActive(false)}
                   />
                 ) : (
                   <div className="camera-offline-placeholder">
+<<<<<<< HEAD
                     <svg className="camera-offline-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1l22 22M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34m-7.72-2.06a4 4 0 1 1-5.56-5.56" /></svg>
+=======
+                    <svg className="camera-offline-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1l22 22M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34m-7.72-2.06a4 4 0 1 1-5.56-5.56"/></svg>
+>>>>>>> origin/main
                     <span>Attempting to connect to video stream server...</span>
                   </div>
                 )}
@@ -495,7 +720,11 @@ function App() {
           <div className="glass-panel">
             <div className="panel-header">
               <h3 className="panel-title">
+<<<<<<< HEAD
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>
+=======
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+>>>>>>> origin/main
                 Threat Analytics
               </h3>
             </div>
@@ -506,7 +735,11 @@ function App() {
                   <span className="threat-label">Threat Level</span>
                 </div>
               </div>
+<<<<<<< HEAD
 
+=======
+              
+>>>>>>> origin/main
               {/* High-Tech Threat Exposure Progress Meter */}
               <div className="threat-progress-bar-container">
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.75rem', fontWeight: 600 }}>
@@ -514,7 +747,11 @@ function App() {
                   <span className={`threat-score-val color-${stats.threat_level.toLowerCase()}`} style={{ fontWeight: 800 }}>{stats.threat_score || 0}%</span>
                 </div>
                 <div className="threat-progress-track">
+<<<<<<< HEAD
                   <div
+=======
+                  <div 
+>>>>>>> origin/main
                     className={`threat-progress-fill level-${stats.threat_level.toLowerCase()}`}
                     style={{ width: `${stats.threat_score || 0}%` }}
                   />
@@ -525,7 +762,11 @@ function App() {
                   <span>HIGH</span>
                 </div>
               </div>
+<<<<<<< HEAD
 
+=======
+              
+>>>>>>> origin/main
               <div className="stats-cards-container">
                 <div className="mini-stat-card">
                   <span className="mini-stat-label">Crowd count</span>
@@ -548,12 +789,21 @@ function App() {
                     <span style={{ fontWeight: 600, fontSize: '0.75rem' }}>CROWD WARNING LIMIT</span>
                     <span className="color-primary" style={{ fontWeight: 700, fontSize: '0.75rem' }}>{stats.crowd_threshold} Persons</span>
                   </div>
+<<<<<<< HEAD
                   <input
                     type="range"
                     min="2"
                     max="15"
                     value={stats.crowd_threshold}
                     onChange={(e) => handleSliderChange(e.target.value)}
+=======
+                  <input 
+                    type="range" 
+                    min="2" 
+                    max="15" 
+                    value={stats.crowd_threshold}
+                    onChange={(e) => handleSliderChange(e.target.value)} 
+>>>>>>> origin/main
                     className="custom-range"
                   />
                   <p style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: '1.3', marginTop: '2px' }}>
@@ -566,12 +816,21 @@ function App() {
                     <span style={{ fontWeight: 600, fontSize: '0.75rem' }}>LOITERING LIMIT</span>
                     <span className="color-primary" style={{ fontWeight: 700, fontSize: '0.75rem' }}>{stats.loitering_threshold || 10.0} Seconds</span>
                   </div>
+<<<<<<< HEAD
                   <input
                     type="range"
                     min="5"
                     max="30"
                     value={stats.loitering_threshold || 10.0}
                     onChange={(e) => handleLoiteringThresholdChange(e.target.value)}
+=======
+                  <input 
+                    type="range" 
+                    min="5" 
+                    max="30" 
+                    value={stats.loitering_threshold || 10.0}
+                    onChange={(e) => handleLoiteringThresholdChange(e.target.value)} 
+>>>>>>> origin/main
                     className="custom-range"
                   />
                   <p style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: '1.3', marginTop: '2px' }}>
@@ -589,23 +848,41 @@ function App() {
                   <div style={{ display: 'flex', gap: '12px' }}>
                     <div style={{ flex: 1 }}>
                       <span style={{ fontSize: '0.55rem', color: 'var(--text-muted)', display: 'block', marginBottom: '2px' }}>START HOUR</span>
+<<<<<<< HEAD
                       <input
                         type="range"
                         min="0"
                         max="23"
                         value={stats.peak_start || 8}
                         onChange={(e) => handlePeakHoursChange('peak_start', e.target.value)}
+=======
+                      <input 
+                        type="range" 
+                        min="0" 
+                        max="23" 
+                        value={stats.peak_start || 8}
+                        onChange={(e) => handlePeakHoursChange('peak_start', e.target.value)} 
+>>>>>>> origin/main
                         className="custom-range"
                       />
                     </div>
                     <div style={{ flex: 1 }}>
                       <span style={{ fontSize: '0.55rem', color: 'var(--text-muted)', display: 'block', marginBottom: '2px' }}>END HOUR</span>
+<<<<<<< HEAD
                       <input
                         type="range"
                         min="0"
                         max="23"
                         value={stats.peak_end || 18}
                         onChange={(e) => handlePeakHoursChange('peak_end', e.target.value)}
+=======
+                      <input 
+                        type="range" 
+                        min="0" 
+                        max="23" 
+                        value={stats.peak_end || 18}
+                        onChange={(e) => handlePeakHoursChange('peak_end', e.target.value)} 
+>>>>>>> origin/main
                         className="custom-range"
                       />
                     </div>
@@ -621,11 +898,19 @@ function App() {
               <div className="instruments-monitor-section">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                   <svg style={{ color: 'var(--color-primary)' }} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+<<<<<<< HEAD
                     <circle cx="12" cy="12" r="10" />
                     <line x1="22" y1="12" x2="18" y2="12" />
                     <line x1="6" y1="12" x2="2" y2="12" />
                     <line x1="12" y1="6" x2="12" y2="2" />
                     <line x1="12" y1="22" x2="12" y2="18" />
+=======
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="22" y1="12" x2="18" y2="12"/>
+                    <line x1="6" y1="12" x2="2" y2="12"/>
+                    <line x1="12" y1="6" x2="12" y2="2"/>
+                    <line x1="12" y1="22" x2="12" y2="18"/>
+>>>>>>> origin/main
                   </svg>
                   <h4 className="section-subtitle">Office Instruments Monitor</h4>
                 </div>
@@ -634,7 +919,11 @@ function App() {
                   {['LAPTOP', 'BOTTLE', 'NOTEBOOK', 'PEN', 'KEYS'].map(name => {
                     const count = (stats.item_counts && stats.item_counts[name]) || 0;
                     const isUnattended = (stats.unattended_item_counts && stats.unattended_item_counts[name] > 0);
+<<<<<<< HEAD
 
+=======
+                    
+>>>>>>> origin/main
                     let statusText = 'Not Detected';
                     let statusClass = 'status-inactive';
                     if (count > 0) {
@@ -645,7 +934,11 @@ function App() {
                         statusClass = 'status-unattended';
                       }
                     }
+<<<<<<< HEAD
 
+=======
+                    
+>>>>>>> origin/main
                     return (
                       <div key={name} className={`instrument-card ${statusClass}`}>
                         <div className="inst-header">
@@ -696,7 +989,11 @@ function App() {
             <div className="glass-panel">
               <div className="panel-header">
                 <h3 className="panel-title" style={{ color: alerts.length > 0 ? 'var(--color-high)' : '' }}>
+<<<<<<< HEAD
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+=======
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+>>>>>>> origin/main
                   Real-Time Alert Ticker
                 </h3>
                 {alerts.length > 0 && (
@@ -708,7 +1005,11 @@ function App() {
               <div className="panel-content">
                 {alerts.length === 0 ? (
                   <div style={{ display: 'flex', flexDirection: 'column', height: '180px', justifyContent: 'center', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.8rem', gap: '8px' }}>
+<<<<<<< HEAD
                     <svg style={{ color: 'var(--text-dark)' }} xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" /><path d="m22 2-10 10" /></svg>
+=======
+                    <svg style={{ color: 'var(--text-dark)' }} xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m22 2-10 10"/></svg>
+>>>>>>> origin/main
                     <span>No security warnings active. Perimeter secure.</span>
                   </div>
                 ) : (
@@ -717,9 +1018,15 @@ function App() {
                       <div key={idx} className={`ticker-item ${al.threat_level === 'HIGH' ? 'level-high' : 'level-medium'}`}>
                         <div className="ticker-icon">
                           {al.threat_level === 'HIGH' ? (
+<<<<<<< HEAD
                             <svg style={{ color: 'var(--color-high)' }} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                           ) : (
                             <svg style={{ color: 'var(--color-med)' }} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+=======
+                            <svg style={{ color: 'var(--color-high)' }} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                          ) : (
+                            <svg style={{ color: 'var(--color-med)' }} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+>>>>>>> origin/main
                           )}
                         </div>
                         <div className="ticker-details">
@@ -741,19 +1048,32 @@ function App() {
 
       {/* Tab 2: Interactive SVG Restricted Zone Editor */}
       {activeTab === 'zone' && (
+<<<<<<< HEAD
         <ZoneConfigurator
           zoneCoords={stats.zone_coords}
           saveZone={updateZonePolygon}
+=======
+        <ZoneConfigurator 
+          zoneCoords={stats.zone_coords} 
+          saveZone={updateZonePolygon} 
+>>>>>>> origin/main
         />
       )}
 
       {/* Tab 3: Security Logs Table View */}
       {activeTab === 'logs' && (
         <div className="glass-panel logs-section">
+<<<<<<< HEAD
           <LogViewer
             logs={logs}
             clearLogs={clearAllLogs}
             openModal={setModalLog}
+=======
+          <LogViewer 
+            logs={logs} 
+            clearLogs={clearAllLogs} 
+            openModal={setModalLog} 
+>>>>>>> origin/main
           />
         </div>
       )}
@@ -775,7 +1095,11 @@ function App() {
                 {modalLog.snapshot ? (
                   <img className="modal-img" src={modalLog.snapshot} alt="Breach snapshot detail" />
                 ) : (
+<<<<<<< HEAD
                   <div style={{ display: 'flex', width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center', color: 'var(--text-muted)' }}>
+=======
+                  <div style={{ display: 'flex', width:'100%', height:'100%', justifyContent:'center', alignItems:'center', color:'var(--text-muted)' }}>
+>>>>>>> origin/main
                     No snapshot frame was logged.
                   </div>
                 )}
@@ -790,6 +1114,7 @@ function App() {
           </div>
         </div>
       )}
+<<<<<<< HEAD
       {/* Phone Camera Connection Modal */}
       {phoneModalOpen && (
         <div className="modal-overlay" onClick={() => setPhoneModalOpen(false)}>
@@ -867,6 +1192,8 @@ function App() {
           </div>
         </div>
       )}
+=======
+>>>>>>> origin/main
     </div>
   );
 }
@@ -875,7 +1202,11 @@ function App() {
 function ZoneConfigurator({ zoneCoords, saveZone }) {
   const [coords, setCoords] = useState(zoneCoords);
   const [draggingIdx, setDraggingIdx] = useState(null);
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> origin/main
   useEffect(() => {
     setCoords(zoneCoords);
   }, [zoneCoords]);
@@ -889,6 +1220,7 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
     if (draggingIdx === null) return;
     const svg = e.currentTarget;
     const rect = svg.getBoundingClientRect();
+<<<<<<< HEAD
 
     // Convert click location into relative 0.0 - 1.0 percentages
     let x = (e.clientX - rect.left) / rect.width;
@@ -898,6 +1230,17 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
     x = Math.max(0.02, Math.min(0.98, x));
     y = Math.max(0.02, Math.min(0.98, y));
 
+=======
+    
+    // Convert click location into relative 0.0 - 1.0 percentages
+    let x = (e.clientX - rect.left) / rect.width;
+    let y = (e.clientY - rect.top) / rect.height;
+    
+    // Bounds clamping
+    x = Math.max(0.02, Math.min(0.98, x));
+    y = Math.max(0.02, Math.min(0.98, y));
+    
+>>>>>>> origin/main
     const newCoords = [...coords];
     newCoords[draggingIdx] = [parseFloat(x.toFixed(3)), parseFloat(y.toFixed(3))];
     setCoords(newCoords);
@@ -931,31 +1274,49 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
       <div className="glass-panel">
         <div className="panel-header">
           <h3 className="panel-title">
+<<<<<<< HEAD
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+=======
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+>>>>>>> origin/main
             Interactive Restricted Zone Map
           </h3>
         </div>
         <div className="panel-content">
           <div className="zone-canvas-container">
             {/* Tech grid overlay background */}
+<<<<<<< HEAD
             <div style={{
               position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none',
               backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
               backgroundSize: '30px 30px'
             }} />
 
+=======
+            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', 
+                 backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', 
+                 backgroundSize: '30px 30px' }} />
+                 
+>>>>>>> origin/main
             {/* Real-time coordinates readout */}
             <div style={{ position: 'absolute', top: '15px', right: '15px', color: 'var(--color-primary)', fontSize: '0.65rem', fontFamily: 'monospace', background: 'rgba(0,0,0,0.6)', padding: '6px 8px', borderRadius: '4px', border: '1px solid rgba(0, 176, 255, 0.2)', pointerEvents: 'none' }}>
               SECURE_SHAPE: [{coords.map(c => `(${c[0]},${c[1]})`).join(', ')}]
             </div>
 
+<<<<<<< HEAD
             <svg
               className="zone-svg"
               onMouseMove={handleSvgMouseMove}
+=======
+            <svg 
+              className="zone-svg" 
+              onMouseMove={handleSvgMouseMove} 
+>>>>>>> origin/main
               onMouseUp={handleSvgMouseUp}
               onMouseLeave={handleSvgMouseUp}
             >
               {/* Draw Restricted polygon zone filled shaded */}
+<<<<<<< HEAD
               <polygon
                 points={pointsStr}
                 fill="rgba(255, 23, 68, 0.16)"
@@ -973,12 +1334,36 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
                     r="8"
                     fill="var(--color-primary)"
                     stroke="#fff"
+=======
+              <polygon 
+                points={pointsStr} 
+                fill="rgba(255, 23, 68, 0.16)" 
+                stroke="var(--color-high)" 
+                strokeWidth="2.5"
+                strokeDasharray="5,3"
+              />
+              
+              {/* Interactive handles */}
+              {coords.map((pt, idx) => (
+                <g key={idx}>
+                  <circle 
+                    cx={`${pt[0] * 100}%`} 
+                    cy={`${pt[1] * 100}%`} 
+                    r="8" 
+                    fill="var(--color-primary)" 
+                    stroke="#fff" 
+>>>>>>> origin/main
                     strokeWidth="1.5"
                     style={{ cursor: 'move', filter: 'drop-shadow(0 0 5px rgba(0,176,255,0.6))' }}
                     onMouseDown={() => handleSvgMouseDown(idx)}
                   />
+<<<<<<< HEAD
                   <text
                     x={`${pt[0] * 100}%`}
+=======
+                  <text 
+                    x={`${pt[0] * 100}%`} 
+>>>>>>> origin/main
                     y={`${pt[1] * 100 - 3}%`}
                     fill="var(--text-main)"
                     fontSize="9"
@@ -992,7 +1377,11 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
               ))}
             </svg>
           </div>
+<<<<<<< HEAD
 
+=======
+          
+>>>>>>> origin/main
           <div className="zone-instructions">
             <strong>Zone Editor Instructions:</strong><br />
             - Click and drag any of the 4 glowing blue marker handles (P1 - P4) inside the viewport to customize the secure area polygon shape.<br />
@@ -1012,36 +1401,62 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
               Load preset security boundaries matching common CCTV deployment setups or quick-test environments.
             </p>
+<<<<<<< HEAD
 
             <div className="preset-btn-grid">
               <button
                 className="cyber-btn"
+=======
+            
+            <div className="preset-btn-grid">
+              <button 
+                className="cyber-btn" 
+>>>>>>> origin/main
                 onClick={() => applyPreset(presets.perimeter)}
               >
                 Perimeter gate (Default)
               </button>
+<<<<<<< HEAD
 
               <button
                 className="cyber-btn"
+=======
+              
+              <button 
+                className="cyber-btn" 
+>>>>>>> origin/main
                 onClick={() => applyPreset(presets.center)}
               >
                 Center Lobby Zone
               </button>
+<<<<<<< HEAD
 
               <button
                 className="cyber-btn"
+=======
+              
+              <button 
+                className="cyber-btn" 
+>>>>>>> origin/main
                 onClick={() => applyPreset(presets.left_gate)}
               >
                 West Access Corridor
               </button>
+<<<<<<< HEAD
 
               <button
                 className="cyber-btn"
+=======
+              
+              <button 
+                className="cyber-btn" 
+>>>>>>> origin/main
                 onClick={() => applyPreset(presets.right_sector)}
               >
                 East Perimeter Wall
               </button>
             </div>
+<<<<<<< HEAD
 
             <hr style={{ borderColor: 'var(--card-border)', margin: '10px 0' }} />
 
@@ -1051,6 +1466,17 @@ function ZoneConfigurator({ zoneCoords, saveZone }) {
                 {coords.map((c, i) => (
                   <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 10px', background: 'rgba(255,255,255,0.01)', borderRadius: '4px' }}>
                     <span>Handle P{i + 1}:</span>
+=======
+            
+            <hr style={{ borderColor: 'var(--card-border)', margin: '10px 0' }} />
+            
+            <div>
+              <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.5px' }}>Current Coordinates Percentages</h4>
+              <div style={{ display:'flex', flexDirection:'column', gap:'6px', fontFamily:'monospace', fontSize:'0.75rem', color:'var(--text-muted)' }}>
+                {coords.map((c, i) => (
+                  <div key={i} style={{ display:'flex', justifyContent:'space-between', padding:'4px 10px', background:'rgba(255,255,255,0.01)', borderRadius:'4px' }}>
+                    <span>Handle P{i+1}:</span>
+>>>>>>> origin/main
                     <span className="color-primary">X: {c[0]} | Y: {c[1]}</span>
                   </div>
                 ))}
@@ -1071,20 +1497,34 @@ function LogViewer({ logs, clearLogs, openModal }) {
   // Filtering / Searching lists
   const filteredLogs = logs.filter(log => {
     const matchesLevel = filterLevel === 'ALL' || log.threat_level === filterLevel;
+<<<<<<< HEAD
     const matchesSearch = log.description.toLowerCase().includes(search.toLowerCase()) ||
       log.incident_type.toLowerCase().includes(search.toLowerCase());
+=======
+    const matchesSearch = log.description.toLowerCase().includes(search.toLowerCase()) || 
+                          log.incident_type.toLowerCase().includes(search.toLowerCase());
+>>>>>>> origin/main
     return matchesLevel && matchesSearch;
   });
 
   return (
     <div>
       <div className="logs-controls">
+<<<<<<< HEAD
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <h3 className="panel-title">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="9" y1="9" x2="15" y2="9" /><line x1="9" y1="13" x2="15" y2="13" /><line x1="9" y1="17" x2="15" y2="17" /></svg>
             Security Incident Logs Database ({filteredLogs.length} Records)
           </h3>
 
+=======
+        <div style={{ display:'flex', gap:'12px', alignItems:'center', flexWrap:'wrap' }}>
+          <h3 className="panel-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+            Security Incident Logs Database ({filteredLogs.length} Records)
+          </h3>
+          
+>>>>>>> origin/main
           <div className="filter-group">
             <button className={`cyber-btn ${filterLevel === 'ALL' ? 'active-primary' : ''}`} style={{ padding: '6px 12px', fontSize: '0.7rem' }} onClick={() => setFilterLevel('ALL')}>
               All Severity
@@ -1098,10 +1538,17 @@ function LogViewer({ logs, clearLogs, openModal }) {
           </div>
         </div>
 
+<<<<<<< HEAD
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <input
             type="text"
             placeholder="Search descriptions..."
+=======
+        <div style={{ display:'flex', gap:'12px', alignItems:'center', flexWrap:'wrap' }}>
+          <input 
+            type="text" 
+            placeholder="Search descriptions..." 
+>>>>>>> origin/main
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="search-input"
@@ -1117,7 +1564,11 @@ function LogViewer({ logs, clearLogs, openModal }) {
       <div className="table-wrapper">
         {filteredLogs.length === 0 ? (
           <div className="empty-state">
+<<<<<<< HEAD
             <svg style={{ color: 'var(--text-dark)' }} xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="9" y1="9" x2="15" y2="9" /><line x1="9" y1="13" x2="15" y2="13" /><line x1="9" y1="17" x2="15" y2="17" /></svg>
+=======
+            <svg style={{ color: 'var(--text-dark)' }} xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+>>>>>>> origin/main
             <span>No logged incidents matching the criteria.</span>
           </div>
         ) : (
@@ -1141,7 +1592,11 @@ function LogViewer({ logs, clearLogs, openModal }) {
                       {log.snapshot ? (
                         <img className="log-thumbnail" src={log.snapshot} alt="Intrusion thumb" />
                       ) : (
+<<<<<<< HEAD
                         <div style={{ display: 'flex', width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center', color: 'var(--text-dark)', fontSize: '0.55rem' }}>
+=======
+                        <div style={{ display: 'flex', width:'100%', height:'100%', justifyContent:'center', alignItems:'center', color:'var(--text-dark)', fontSize:'0.55rem' }}>
+>>>>>>> origin/main
                           NO_SNAP
                         </div>
                       )}

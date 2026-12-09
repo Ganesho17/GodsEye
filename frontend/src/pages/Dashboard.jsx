@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -44,10 +45,61 @@ const Dashboard = () => {
     const cachedUser = localStorage.getItem('godseye_user');
     const token      = localStorage.getItem('godseye_jwt_token');
 
+=======
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { LayoutDashboard, BarChart3, Database, LogOut, Radio, Shield, User, Clock, AlertOctagon } from 'lucide-react';
+
+import { camerasAPI, alertsAPI } from '../services/api';
+import CameraFeed from '../components/CameraFeed';
+import ThreatMeter from '../components/ThreatMeter';
+import AlertTicker from '../components/AlertTicker';
+import Assistant from '../components/Assistant';
+import ZoneEditor from '../components/ZoneEditor';
+import AnalyticsTab from '../components/AnalyticsTab';
+
+const Dashboard = () => {
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('feed'); // 'feed' or 'analytics'
+  
+  // Settings & DB States
+  const [cameras, setCameras] = useState([]);
+  const [selectedCamera, setSelectedCamera] = useState(null);
+  const [user, setUser] = useState(null);
+  
+  // Real-time telemetry cache for the active viewport
+  const [activeTelemetry, setActiveTelemetry] = useState({
+    threat_score: 0,
+    threat_level: 'LOW',
+    crowd_count: 0,
+    behavior: {
+      intruder_ids: [],
+      loiterer_ids: [],
+      running_ids: [],
+      abandoned_bags: [],
+      is_violence: false,
+      is_breached: false
+    }
+  });
+
+  // Modals controllers
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [historicalAlerts, setHistoricalAlerts] = useState([]);
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  const telemetrySocketRef = useRef(null);
+
+  // 1. Authenticate user & start ticks
+  useEffect(() => {
+    const cachedUser = localStorage.getItem('godseye_user');
+    const token = localStorage.getItem('godseye_jwt_token');
+    
+>>>>>>> origin/main
     if (!token) {
       navigate('/login');
       return;
     }
+<<<<<<< HEAD
     if (cachedUser) {
       try { setUser(JSON.parse(cachedUser)); } catch { /* ignore */ }
     }
@@ -72,11 +124,41 @@ const Dashboard = () => {
       console.error('Dashboard data sync failed:', e);
     }
   }, [selectedCamera]);
+=======
+    
+    if (cachedUser) {
+      setUser(JSON.parse(cachedUser));
+    }
+
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [navigate]);
+
+  // 2. Fetch cameras & alert history from API endpoints
+  const loadData = async () => {
+    try {
+      const cameraList = await camerasAPI.list();
+      setCameras(cameraList);
+      if (cameraList.length > 0 && !selectedCamera) {
+        setSelectedCamera(cameraList[0]);
+      }
+      
+      const alertsList = await alertsAPI.list({ limit: 15, is_resolved: false });
+      setHistoricalAlerts(alertsList);
+    } catch (e) {
+      console.error('Failed to sync dashboard details:', e);
+    }
+  };
+>>>>>>> origin/main
 
   useEffect(() => {
     loadData();
   }, []);
 
+<<<<<<< HEAD
   // ---- 3. Poll per-camera telemetry stats (replaces broken WebSocket) ----
   useEffect(() => {
     const fetchAllStats = async () => {
@@ -102,6 +184,35 @@ const Dashboard = () => {
   }, [cameras]);
 
   // ---- 4. Event handlers ----
+=======
+  // 3. Connect to live telemetry WS channel to update threat dials
+  useEffect(() => {
+    if (!selectedCamera) return;
+
+    const loc = window.location;
+    const wsProto = loc.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${wsProto}//${loc.host}/ws/telemetry`;
+    
+    const socket = new WebSocket(wsUrl);
+    telemetrySocketRef.current = socket;
+
+    socket.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.camera_id === selectedCamera.id) {
+          setActiveTelemetry(data);
+        }
+      } catch (e) {
+        // Ignored
+      }
+    };
+
+    return () => {
+      socket.close();
+    };
+  }, [selectedCamera]);
+
+>>>>>>> origin/main
   const handleLogout = () => {
     localStorage.removeItem('godseye_jwt_token');
     localStorage.removeItem('godseye_user');
@@ -110,9 +221,16 @@ const Dashboard = () => {
 
   const handleZoneSaved = (newCoords) => {
     setIsEditorOpen(false);
+<<<<<<< HEAD
     loadData().then(() => {
       if (selectedCamera) {
         setSelectedCamera(prev => ({
+=======
+    // Reload cameras list to update local states
+    loadData().then(() => {
+      if (selectedCamera) {
+        setSelectedCamera((prev) => ({
+>>>>>>> origin/main
           ...prev,
           zone_coordinates: JSON.stringify(newCoords)
         }));
@@ -120,6 +238,7 @@ const Dashboard = () => {
     });
   };
 
+<<<<<<< HEAD
   const getZoneCoordsArray = () => {
     if (!selectedCamera?.zone_coordinates) return [];
     try { return JSON.parse(selectedCamera.zone_coordinates); } catch { return []; }
@@ -152,6 +271,33 @@ const Dashboard = () => {
       {/* ====== TOP COMMAND HEADER ====== */}
       <header className="glass-panel border-b border-slate-900 px-6 py-4 flex items-center justify-between z-30 sticky top-0 backdrop-blur-md">
         {/* Brand */}
+=======
+  // Convert selected zone coordinates back to JSON array format
+  const getZoneCoordsArray = () => {
+    if (!selectedCamera || !selectedCamera.zone_coordinates) return [];
+    try {
+      return JSON.parse(selectedCamera.zone_coordinates);
+    } catch (e) {
+      return [];
+    }
+  };
+
+  const threatDiagnostics = {
+    intruders: activeTelemetry?.behavior?.intruder_ids?.length || 0,
+    weapons: activeTelemetry?.detections?.some((d) => d.class === 'WEAPON') || false,
+    isViolence: activeTelemetry?.behavior?.is_violence || false,
+    crowdCount: activeTelemetry?.crowd_count || 0
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans select-none pb-8">
+      {/* Background cybernetics grid layers */}
+      <div className="absolute inset-0 cyber-grid pointer-events-none opacity-20" />
+      <div className="absolute inset-0 hud-scanlines pointer-events-none z-10 opacity-15" />
+
+      {/* TOP COMMAND HEADER PANEL */}
+      <header className="glass-panel border-b border-slate-900 px-6 py-4 flex items-center justify-between z-30 sticky top-0 backdrop-blur-md">
+>>>>>>> origin/main
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 bg-slate-950 border border-slate-800 rounded flex items-center justify-center shadow-cyberGlow">
             <Shield size={18} className="text-sky-400" />
@@ -166,6 +312,7 @@ const Dashboard = () => {
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* Navigation tabs */}
         <div className="flex bg-slate-950 border border-slate-900 p-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-display">
           {tabs.map(tab => {
@@ -184,6 +331,26 @@ const Dashboard = () => {
               </button>
             );
           })}
+=======
+        {/* Global navigation tabs controls */}
+        <div className="flex bg-slate-950 border border-slate-900 p-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-display">
+          <button
+            onClick={() => setActiveTab('feed')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded cursor-pointer transition-colors ${
+              activeTab === 'feed' ? 'bg-slate-900 border border-slate-800 text-sky-400' : 'text-slate-500 hover:text-slate-300'
+            }`}
+          >
+            <LayoutDashboard size={12} /> Command Feed
+          </button>
+          <button
+            onClick={() => setActiveTab('analytics')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded cursor-pointer transition-colors ${
+              activeTab === 'analytics' ? 'bg-slate-900 border border-slate-800 text-sky-400' : 'text-slate-500 hover:text-slate-300'
+            }`}
+          >
+            <BarChart3 size={12} /> Analytics Hub
+          </button>
+>>>>>>> origin/main
           <button
             onClick={() => navigate('/logs')}
             className="flex items-center gap-1.5 px-3 py-1.5 text-slate-500 hover:text-slate-300 rounded cursor-pointer transition-colors"
@@ -192,7 +359,11 @@ const Dashboard = () => {
           </button>
         </div>
 
+<<<<<<< HEAD
         {/* User + clock */}
+=======
+        {/* User metrics status bar */}
+>>>>>>> origin/main
         <div className="flex items-center gap-4 text-[10px] font-semibold text-slate-400 font-display">
           <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 bg-slate-950 border border-slate-900 rounded">
             <Clock size={12} className="text-slate-500" />
@@ -200,15 +371,27 @@ const Dashboard = () => {
               {currentTime.toLocaleDateString()} {currentTime.toLocaleTimeString()}
             </span>
           </div>
+<<<<<<< HEAD
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-950 border border-slate-900 rounded uppercase">
               <User size={12} className="text-sky-400" />
               <span>{user?.name || 'Operator'} ({user?.role || 'clearance'})</span>
+=======
+
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-950 border border-slate-900 rounded uppercase">
+              <User size={12} className="text-sky-400" />
+              <span>{user?.name || 'Operator'} ({user?.role || ' clearance'})</span>
+>>>>>>> origin/main
             </div>
             <button
               onClick={handleLogout}
               className="p-1.5 bg-slate-950 border border-slate-900 hover:border-red-900/60 rounded text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
+<<<<<<< HEAD
               title="Logout"
+=======
+              title="Logout Link"
+>>>>>>> origin/main
             >
               <LogOut size={12} />
             </button>
@@ -216,6 +399,7 @@ const Dashboard = () => {
         </div>
       </header>
 
+<<<<<<< HEAD
       {/* ====== MAIN CONTENT ====== */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-6 z-20">
 
@@ -226,26 +410,51 @@ const Dashboard = () => {
             {/* Left: Camera Registry */}
             <div className="glass-panel p-5 rounded flex flex-col h-[520px] lg:col-span-1 relative overflow-hidden">
               <div className="absolute inset-0 cyber-grid pointer-events-none opacity-20" />
+=======
+      {/* PRIMARY CONSOLE CONTENTS */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-6 z-20">
+        {activeTab === 'feed' ? (
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            {/* LEFT SELECTOR: CAMERAS NETWORK */}
+            <div className="glass-panel p-5 rounded flex flex-col h-[520px] lg:col-span-1 relative overflow-hidden">
+              <div className="absolute inset-0 cyber-grid pointer-events-none opacity-20" />
+              
+>>>>>>> origin/main
               <div className="mb-4 pb-3 border-b border-slate-800/40 z-10">
                 <h3 className="text-xs font-bold uppercase tracking-wider font-display text-slate-400">Cameras Registry</h3>
                 <p className="text-[8px] font-semibold text-slate-500">Select active channel node</p>
               </div>
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
               <div className="flex-1 overflow-y-auto space-y-2 pr-1 z-10">
                 {cameras.length === 0 ? (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 text-center block py-12">
                     Scanning active nodes...
                   </span>
                 ) : (
+<<<<<<< HEAD
                   cameras.map(cam => {
                     const isSelected = selectedCamera?.id === cam.id;
                     const camStats   = cameraStats[cam.id] || {};
+=======
+                  cameras.map((cam) => {
+                    const isSelected = selectedCamera?.id === cam.id;
+>>>>>>> origin/main
                     return (
                       <button
                         key={cam.id}
                         onClick={() => setSelectedCamera(cam)}
                         className={`w-full text-left p-3 border rounded transition-all cursor-pointer flex flex-col gap-1 ${
+<<<<<<< HEAD
                           isSelected
                             ? 'bg-sky-950/20 border-sky-600/70 text-slate-200'
+=======
+                          isSelected 
+                            ? 'bg-sky-950/20 border-sky-600/70 text-slate-200' 
+>>>>>>> origin/main
                             : 'bg-slate-950/40 border-slate-900 text-slate-400 hover:border-slate-800 hover:text-slate-300'
                         }`}
                       >
@@ -256,6 +465,7 @@ const Dashboard = () => {
                           <span className={`w-1.5 h-1.5 rounded-full ${cam.is_active ? 'bg-emerald-500 animate-pulse' : 'bg-slate-700'}`} />
                         </div>
                         <span className="text-[8px] font-semibold text-slate-500 uppercase tracking-wider font-display">
+<<<<<<< HEAD
                           LOC: {cam.location || 'Unknown'}
                         </span>
                         {camStats.threat_level && camStats.threat_level !== 'LOW' && (
@@ -266,6 +476,10 @@ const Dashboard = () => {
                             ⚠ {camStats.threat_level} THREAT
                           </span>
                         )}
+=======
+                          LOC: {cam.location}
+                        </span>
+>>>>>>> origin/main
                       </button>
                     );
                   })
@@ -273,43 +487,78 @@ const Dashboard = () => {
               </div>
             </div>
 
+<<<<<<< HEAD
             {/* Center: Live Viewport + Assistant */}
             <div className="lg:col-span-2 space-y-6">
               {selectedCamera ? (
                 <div className="space-y-6">
                   <CameraFeed
+=======
+            {/* MIDDLE: LIVE VIEWPORT CANVAS LAYER */}
+            <div className="lg:col-span-2 space-y-6">
+              {selectedCamera ? (
+                <div className="space-y-6">
+                  {/* Visual canvas telemetry layer */}
+                  <CameraFeed 
+>>>>>>> origin/main
                     cameraId={selectedCamera.id}
                     cameraName={selectedCamera.name}
                     zoneCoords={getZoneCoordsArray()}
                     onZoneClick={() => setIsEditorOpen(true)}
                   />
+<<<<<<< HEAD
+=======
+                  
+                  {/* NLP terminal-style chat console */}
+>>>>>>> origin/main
                   <Assistant />
                 </div>
               ) : (
                 <div className="aspect-video glass-panel rounded flex flex-col items-center justify-center text-slate-600 gap-2">
                   <AlertOctagon size={32} />
+<<<<<<< HEAD
                   <span className="text-xs font-bold uppercase tracking-wider font-display">No active surveillance feed selected</span>
+=======
+                  <span className="text-xs font-bold uppercase tracking-wider font-display">No active surveillance feeds selected</span>
+>>>>>>> origin/main
                 </div>
               )}
             </div>
 
+<<<<<<< HEAD
             {/* Right: Threat Meter + Alert Ticker */}
             <div className="lg:col-span-1 space-y-6 flex flex-col h-[520px] justify-between">
               <div className="h-[210px]">
                 <ThreatMeter
                   score={activeTelemetry?.threat_score || 0}
+=======
+            {/* RIGHT SIDEBAR: REAL-TIME ALARMS & DIALS */}
+            <div className="lg:col-span-1 space-y-6 flex flex-col h-[520px] justify-between">
+              <div className="h-[210px]">
+                {/* Visual dynamic threat score gauge */}
+                <ThreatMeter 
+                  score={activeTelemetry?.threat_score || 0} 
+>>>>>>> origin/main
                   level={activeTelemetry?.threat_level || 'LOW'}
                   diagnostics={threatDiagnostics}
                 />
               </div>
+<<<<<<< HEAD
               <div className="flex-1 mt-6">
                 <AlertTicker
+=======
+
+              {/* Instant alarms scrolling tickers */}
+              <div className="flex-1 mt-6">
+                <AlertTicker 
+>>>>>>> origin/main
                   alerts={historicalAlerts}
                   onAlertResolved={() => loadData()}
                   onResolveAll={() => loadData()}
                 />
               </div>
             </div>
+<<<<<<< HEAD
           </div>
         )}
 
@@ -417,6 +666,17 @@ const Dashboard = () => {
       </main>
 
       {/* Zone editor popup */}
+=======
+
+          </div>
+        ) : (
+          /* ANALYTICS RECHARTS GRAPHICAL GRID */
+          <AnalyticsTab />
+        )}
+      </main>
+
+      {/* POPUP: SECURE AREA ZONE VERTECES WRITER */}
+>>>>>>> origin/main
       {isEditorOpen && selectedCamera && (
         <ZoneEditor
           cameraId={selectedCamera.id}
