@@ -455,5 +455,6 @@ def _enrich_logs(logs):
 
 
 if __name__ == '__main__':
-    print("GodsEye backend starting on http://localhost:5000")
-    app.run(host='0.0.0.0', port=5000, threaded=True)
+    port = int(os.environ.get('PORT', 5000))
+    print(f"GodsEye backend starting on http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, threaded=True, debug=True, use_reloader=False)
